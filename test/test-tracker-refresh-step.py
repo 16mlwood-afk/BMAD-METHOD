@@ -19,7 +19,14 @@ FILES = {
     IMPL / "dev-story" / "workflow.md": True,
     IMPL / "code-review" / "instructions.xml": True,
     IMPL / "sprint-planning" / "instructions.md": True,
+    IMPL / "create-story" / "instructions.xml": True,
+    IMPL / "sprint-status" / "instructions.md": True,
+    # old-style command pair (workflow.yaml + instructions.xml); workflow.md above is the skills port source
+    IMPL / "dev-story" / "instructions.xml": True,
 }
+
+# These five must ship from the fork lane (SYNC_DIRS), never be reference-synced from a project.
+LANE_DIRS = ["code-review", "sprint-planning", "create-story", "dev-story", "sprint-status"]
 
 REQUIRED = [
     "tracker_refresh_command",
@@ -39,6 +46,29 @@ for path, writes in FILES.items():
             failures.append(f"{path.relative_to(ROOT)}: missing '{needle}'")
     if writes and STORY_NOTE not in text:
         failures.append(f"{path.relative_to(ROOT)}: missing the 'Story: ' PR-body note")
+
+sync = (ROOT.parent.parent / "sync-bmad-workflows.sh").read_text()
+
+
+def array_body(name):
+    start = sync.index(name + "=(")
+    return sync[start : sync.index("\n)", start)]
+
+
+sync_dirs = array_body("SYNC_DIRS")
+upstream_dirs = array_body("UPSTREAM_WORKFLOW_DIRS")
+for d in LANE_DIRS:
+    entry = f'"4-implementation/{d}"'
+    code_in_sync = [l for l in sync_dirs.splitlines() if entry in l and not l.lstrip().startswith("#")]
+    code_in_upstream = [l for l in upstream_dirs.splitlines() if entry in l and not l.lstrip().startswith("#")]
+    if not code_in_sync:
+        failures.append(f"sync-bmad-workflows.sh: {d} not in SYNC_DIRS")
+    if code_in_upstream:
+        failures.append(f"sync-bmad-workflows.sh: {d} still in UPSTREAM_WORKFLOW_DIRS (would clobber the fork copy)")
+for d in ("dev-story",):
+    for f in ("workflow.yaml", "instructions.xml"):
+        if not (IMPL / d / f).exists():
+            failures.append(f"{d}/{f} missing (old-style command needs it)")
 
 shared = ROOT / "shared" / "tracker-refresh.md"
 if not shared.exists():

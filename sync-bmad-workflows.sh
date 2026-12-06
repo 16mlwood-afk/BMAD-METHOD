@@ -197,6 +197,9 @@ SYNC_DIRS=(
   "meta"
   "shared"
   "4-implementation/code-review"
+  "4-implementation/create-story"    # fork-customized 2026-12-06: opt-in tracker_refresh_command first step (STD shared/tracker-refresh.md); promoted OUT of UPSTREAM_WORKFLOW_DIRS.
+  "4-implementation/dev-story"       # fork-customized 2026-12-06: same step in the old-style workflow.yaml + instructions.xml pair (workflow.md beside them is the skills-native port source).
+  "4-implementation/sprint-status"   # fork-customized 2026-12-06: same step, runs before every mode.
   "4-implementation/sprint-planning"  # fork-customized 2026-07-11: adds an incremental --epic mode (promoted OUT of UPSTREAM_WORKFLOW_DIRS below). workflow.yaml format (no workflow.md) → the skills-native porter skips it by design; it ships via the _bmad/bmm/workflows tree that skills-native projects also read.
 )
 
@@ -1177,11 +1180,9 @@ UPSTREAM_WORKFLOW_DIRS=(
   "2-plan-workflows"
   "3-solutioning"
   "4-implementation/correct-course"
-  "4-implementation/create-story"
-  "4-implementation/dev-story"
+  # "4-implementation/create-story", "dev-story", "sprint-status" — PROMOTED to fork-customized (SYNC_DIRS) 2026-12-06 for the opt-in tracker_refresh_command step; no longer reference-synced (the reference-sync runs AFTER SYNC_DIRS and would clobber the custom copy).
   "4-implementation/retrospective"
   # "4-implementation/sprint-planning" — PROMOTED to fork-customized (SYNC_DIRS) 2026-07-11 for the incremental --epic mode; no longer reference-synced (the reference-sync runs AFTER SYNC_DIRS and would clobber the custom copy).
-  "4-implementation/sprint-status"
   "document-project"
   "generate-project-context"
   "qa-generate-e2e-tests"
