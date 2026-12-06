@@ -16,6 +16,12 @@
   <critical>WAVE REVIEW MODE (DEFAULT-ON for >1 unit). When invoked over MORE THAN ONE story/diff (e.g. "review all stories in `review`"), run the wave-review variant in `{project-root}/_bmad/bmad-shared/wave-orchestration.md`: fan out one reviewer subagent per unit (concurrency cap 6, default grouped by epic, foundation epics first), each returning a structured VERDICT (PASS/CHANGES/BLOCKER) + per-AC check + findings, NEVER editing shared files. The orchestrator aggregates per wave, promotes PASS units (`review`→`done`) and queues CHANGES/BLOCKER as follow-ups via parallel-sessions §B1 per-key edits, then GATES the next wave on this one. A single-target review stays linear (this instruction set, run once). Reviewers are read-only on `src/`, so no worktree is needed (parallel-sessions §B); this composes with — does not replace — independent solo review.</critical>
 
 
+  <step n="0" goal="Refresh the sprint tracker from merged work (optional, opt-in)">
+    <action>Read `tracker_refresh_command` from {project-root}/_bmad/bmm/config.yaml. If the key is absent or empty, do nothing and go to step 1 (unchanged behaviour).</action>
+    <action>Otherwise run that command from {project-root}. Exit 0: continue to step 1. Any non-zero exit (3 = stale): HALT with "tracker could not be refreshed: &lt;command output&gt;". Never read a stale tracker silently.</action>
+    <critical>With a refresh command set, status comes from merged PRs whose body carries a `Story: &lt;epic&gt;-&lt;story&gt;` line. The status sync in step 5 is overwritten by the next refresh unless a merged PR says the same, so when review changes a story's status, make sure the story's PR body carries the line `Story: ` plus the epic and story numbers (for example `Story: 12-3`). Detail: `{project-root}/_bmad/bmm/workflows/shared/tracker-refresh.md`.</critical>
+  </step>
+
   <step n="1" goal="Load story and discover changes">
     <action>Use provided {{story_path}}, or auto-select the next story: load {sprint_status}, find the FIRST story with status "review" (in file order), and set {{story_path}} to "{implementation_artifacts}/{{story_key}}.md". Do NOT ask the user — just pick the next one and proceed.</action>
     <action>Read COMPLETE story file</action>

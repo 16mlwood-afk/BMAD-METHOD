@@ -22,6 +22,12 @@
 
 <workflow>
 
+<step n="0a" goal="Refresh the sprint tracker from merged work (optional, opt-in)">
+<action>Read `tracker_refresh_command` from {project-root}/_bmad/bmm/config.yaml. If the key is absent or empty, do nothing and go to step 0 (unchanged behaviour).</action>
+<action>Otherwise run that command from {project-root}. Exit 0: continue to step 0. Any non-zero exit (3 = stale): HALT with "tracker could not be refreshed: &lt;command output&gt;". Never read a stale tracker silently.</action>
+<critical>With a refresh command set, story status comes from merged PRs whose body carries a `Story: &lt;epic&gt;-&lt;story&gt;` line, so the status this workflow writes into {status_file} is overwritten by the next refresh unless a merged PR says the same. Detail: `{project-root}/_bmad/bmm/workflows/shared/tracker-refresh.md`.</critical>
+</step>
+
 <step n="0" goal="Mode gate — incremental add-one-epic vs full (re)generation">
 <action>Decide the mode BEFORE any parsing. Two modes:</action>
 
