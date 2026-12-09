@@ -612,7 +612,11 @@ Never in a row group: {internal_words}.
 
 **The one thing that leads:** {dominant}
 
+**Belongs together:** {belongs_together — the groups of items that are read or acted on as one thing, each group named in the reader's words with its members listed; items in one group sit in close proximity and are sized and coloured as one unit. Never one flat list of everything the page carries.}
+
 **Available on demand — demoting these is legal, and expected:** {on_demand — everything else the page carries, named plainly. E.g. "the 598 matched rows, the full mirror, every document date, VAT basis, lot ids, raw exchanges — all reachable, none competing." Hierarchy is made by demoting things; this list is your permission to demote them.}
+
+*The three layout questions this part answers before any screen is laid out: what matters most (the lead above), what belongs together, what can wait (on demand). Source: @memorisely, reel DgpjrX_NZsi (7 Dec 2026): skip them and the result tends to be a list dressed up as a UI.*
 
 ---
 
@@ -1682,7 +1686,7 @@ For **every frame you draw**, deliver:
    {if `{canonical_viewport}` is unset — an owner class whose §8.3 mobile ambition is still OPEN:} *Viewport posture is `pending-policy`; render at desktop width (1280px) as a working default and mark the deliverable pending the owner's ambition decision — do NOT treat that default as a decided posture.*
    {— never emit a bare "at desktop width (1280px)" instruction on a DECIDED class: on a handheld-first surface that single line silently reinstates the desktop premise the policy's posture avoids.}
 2. **Component specs** for new UI patterns
-3. **Interaction notes** — hover states, transitions, empty states, loading states; for drawers, the open/close/return-up-the-stack behaviour (§13 round-trip)
+3. **Interaction notes** — hover states, transitions, empty states, loading states; for drawers, the open/close/return-up-the-stack behaviour (§13 round-trip). **Every transition is specified like a developer brief, in one line each:** trigger · what moves · from-state · to-state · duration · easing · what must stay still. Do not leave motion to a default or omit it: a change with no motion linking cause to effect can go unnoticed (change blindness), so connect navigation to its content (e.g. a tab indicator that extends to the next tab while the content slides the same way). Source: @memorisely, reel Dgh6RUYotd- (4 Dec 2026).
 4. **Information architecture rationale** — why you grouped and prioritized information this way
 
 {if `{primary_viewport_class}` is `mobile-first`/handheld-first:}

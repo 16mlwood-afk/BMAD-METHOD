@@ -312,7 +312,7 @@ carry a figure the data cannot supply.
 **3. `{dominant}` and `{on_demand}`.** Exactly ONE thing that must lead the page (usually the rows or
 figure that ARE the answer). `{on_demand}` names everything else the page carries — the rest of the
 rows, the full source mirror, provenance, dates, identifiers — so the designer is permitted to demote
-it. Two dominants is a defect; choose.
+it. Two dominants is a defect; choose. Then set `{belongs_together}`: the groups of items read or acted on as one thing, each group named in the reader's words with its members (what matters most = `{dominant}`, what belongs together = `{belongs_together}`, what can wait = `{on_demand}`; @memorisely reel DgpjrX_NZsi). A page whose content is one flat list with no groups has skipped this question.
 
 **4. `{truth_tests}` — first draft (step-03 §2 completes the list with the §4d/§4e/§4h/shell tests).**
 Each entry `{id, statement, check, source}`. Draw them from:

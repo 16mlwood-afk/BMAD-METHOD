@@ -236,6 +236,7 @@ Set on EVERY run by `steps/step-01-domain-passes.md` §3i; completed in step-03 
 - `{page_moment}` — one paragraph: who opens the page, after what, to decide what. Rendered as brief Part 1.
 - `{page_answer}` — the one line a reader must state within five seconds of the page loading. Becomes T0 and Block B `page_answer`.
 - `{dominant}` — the ONE thing that must lead. Block B `dominant`, brief Part 3.
+- `{belongs_together}` — the groups of items read or acted on as one thing, each named in the reader's words with its members. Brief Part 3. (@memorisely reel DgpjrX_NZsi: what matters most = `{dominant}`, what belongs together = this, what can wait = `{on_demand}`.)
 - `{on_demand}` — everything else the page carries, named, so demoting it is legal. Brief Part 3.
 - `{truth_tests}` — list of `{id, statement, check, source}`; T0 is added by step-03, the pass drafts T1…Tn, step-03 §2 adds the §4d/§4e/§4h/shell-derived tests. The ONLY binding list in the brief. Block B `truth_tests` carries the ids (`{truth_test_ids}`).
 - `{policy_rule_classification}` — each design-policy rule touching the surface → `binding` (a Part 2 test) | `advisory` (§4/§5, `[tradeable]` when consistency-only) | `ambiguous` (advisory + a Part 5 question). Never edits the policy.
