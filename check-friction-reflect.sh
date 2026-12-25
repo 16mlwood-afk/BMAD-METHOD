@@ -81,8 +81,12 @@ WRITE_TOOLS = {"Edit", "Write", "NotebookEdit"}
 
 found = set()
 try:
-    with open(path, "r", encoding="utf-8") as fh:
-        for line in fh:
+    # Tail only: this runs after every reply, so earlier turns were already scanned, and reading a
+    # whole transcript (hundreds of MB) hit the 5 s limit on every long session (25 Dec 2026).
+    with open(path, "rb") as fh:
+        size = fh.seek(0, os.SEEK_END)
+        fh.seek(max(0, size - 4_000_000))
+        for line in fh.read().decode("utf-8", "replace").splitlines():
             line = line.strip()
             if not line:
                 continue
