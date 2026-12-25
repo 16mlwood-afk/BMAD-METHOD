@@ -51,14 +51,18 @@ def clear_marker(session_id):
         pass
 
 
-def run(entries, session_id):
+def run(entries, session_id, pad=0):
     tf = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False)
+    if pad:  # a sparse hole: a huge transcript that uses no disk
+        tf.truncate(pad)
+        tf.seek(pad)
+        tf.write("\n")
     for e in entries:
         tf.write(json.dumps(e) + "\n")
     tf.close()
     payload = json.dumps({"session_id": session_id, "stop_hook_active": False,
                           "transcript_path": tf.name})
-    p = subprocess.run(["bash", HOOK], input=payload, capture_output=True, text=True, env={**os.environ, "DEFERRED_NOTES_DIR": "/dev/null/none"})
+    p = subprocess.run(["bash", HOOK], input=payload, capture_output=True, text=True, env={**os.environ, "DEFERRED_NOTES_DIR": "/dev/null/none"}, timeout=None if not pad else 3)
     os.unlink(tf.name)
     out = p.stdout.strip()
     if not out:
@@ -154,9 +158,20 @@ def main():
         failures.append("  %-46s want warn-then-silent got %s then %s"
                         % ("repeated trigger in one session", first, second))
 
+    # A long session must finish inside the 5 s limit: 632 of 639 recorded Stop runs had timed
+    # out on whole-transcript reads (25 Dec 2026). 6 GB cannot be read whole in 3 s; a tail can.
+    sid = "golden-oversized"
+    clear_marker(sid)
+    try:
+        got, _ = run(e, sid, pad=6_000_000_000)
+    except subprocess.TimeoutExpired:
+        got = "TIMED OUT"
+    if got != WARN:
+        failures.append("  %-46s want warn got %s" % ("oversized transcript", got))
+
     # nothing may ever BLOCK
     print("friction-reflect scope suite: %d cases, %d failed"
-          % (len(CASES) + 1, len(failures)))
+          % (len(CASES) + 2, len(failures)))
     if failures:
         print("\n".join(failures))
         return 1
